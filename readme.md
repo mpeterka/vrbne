@@ -8,8 +8,9 @@ vyrobí icalendar pro zobrazení v kalendáři.
 Běží jako AWS Lambda
 
 ## Deploy
-(Node.js serverless)
-`sls deploy --aws-profile martin.peterka`
+1. `python build.py` stáhne knihovny z `requirements.txt` a vytvoří `build/lambda.zip`
+2. nastavit proměnnou prostředí `WEATHER_API_KEY` (klíč k OpenWeatherMap)
+3. (Node.js serverless) `sls deploy --aws-profile martin.peterka`
 
 ## endpoints
 * GET - https://dmaz11xve5.execute-api.eu-central-1.amazonaws.com/dev/icalendar

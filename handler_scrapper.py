@@ -11,12 +11,15 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 URL = "http://itdev.cz/SlalomCourse/OpeningTimes.aspx"
+# Web se po nečinnosti uspí a probouzí se i déle než 6 s. Spolu s timeoutem počasí
+# se musí vejít do timeoutu Lambdy (28 s) a API Gateway (29 s).
+TIMEOUT_SECONDS = 20
 
 
 # Parsuje HTML a sestavuje z něho z seznam událostí
 def get_events() -> List[VrbneEvent]:
     logger.info("Loading {0}".format(URL))
-    html = urllib.request.urlopen(URL).read().decode("utf-8")
+    html = urllib.request.urlopen(URL, timeout=TIMEOUT_SECONDS).read().decode("utf-8")
     soup = BeautifulSoup(html, features='html.parser')
     table = soup.find("table", class_="rgMasterTable")
     table_bodies = table.select("tbody")

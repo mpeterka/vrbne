@@ -43,8 +43,8 @@ def get_weather() -> List[WeatherItem]:
     if weather_api_key is not None:
         try:
             url = "https://api.openweathermap.org/data/2.5/forecast?id=3077916&APPID=" + weather_api_key + "&lang=cz&units=metric"
-            logger.info("Loading {0}".format(url))
-            response = urllib.request.urlopen(url).read()
+            logger.info("Loading weather forecast")  # URL obsahuje API klíč, nelogovat
+            response = urllib.request.urlopen(url, timeout=5).read()
             weather = json.loads(response.decode("utf-8"))
             for w in weather["list"]:
                 wi = WeatherItem()
