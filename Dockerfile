@@ -1,6 +1,9 @@
 # Stage 1: Dependencies and Build
 FROM node:22.23.4-alpine AS builder
 
+# Apply security updates from the current Alpine release.
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 # Copy package files for dependency installation
@@ -28,8 +31,8 @@ WORKDIR /app
 # Add non-root user for security early to use in COPY
 RUN addgroup -g 1001 -S vrbneuser && adduser -S vrbneuser -u 1001
 
-# Install curl for healthcheck (minimal size in alpine)
-RUN apk add --no-cache curl
+# Apply security updates and install curl for the healthcheck.
+RUN apk upgrade --no-cache && apk add --no-cache curl
 
 # Copy only production package files
 COPY package*.json ./
